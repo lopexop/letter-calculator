@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Letter Calculator Final</title>
+<style>
+body {
+    background-color: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 60px;
+}
+h1 {
+    font-size: 28px;
+}
+input {
+    font-size: 20px;
+    padding: 10px;
+    width: 280px;
+    text-align: center;
+    margin-top: 15px;
+}
+button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+#result {
+    margin-top: 25px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #00FF00;
+}
+.rule {
+    font-size: 14px;
+    color: #AAAAAA;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Letter Calculator Final</h1>
+
+<div class="rule">
+Rules:<br>
+• A B C D E stay priority in code order<br>
+• BUT their numeric value (zeros) always move to the BACK<br>
+• F–N = 1–9<br>
+• Unknown letters = 0 (also at back)<br>
+• No zero can appear in the middle
+</div>
+
+<input type="text" id="wordInput" placeholder="Enter code (e.g. DFG)">
+
+<br>
+
+<button onclick="calculateCode()">Calculate Code</button>
+
+<div id="result"></div>
+
+<script>
+const mapping = {
+    "F": "1",
+    "G": "2",
+    "H": "3",
+    "I": "4",
+    "J": "5",
+    "K": "6",
+    "L": "7",
+    "M": "8",
+    "N": "9",
+    "A": "0",
+    "B": "00",
+    "C": "000",
+    "D": "0000",
+    "E": "00000"
+};
+
+function calculateCode(){
+    let word = document.getElementById("wordInput").value.toUpperCase();
+    let resultBox = document.getElementById("result");
+
+    if(word.length === 0){
+        resultBox.innerText = "Enter a code";
+        return;
+    }
+
+    let numberPart = "";
+    let zeroPart = "";
+
+    for(let i = 0; i < word.length; i++){
+        let letter = word[i];
+
+        if(["A","B","C","D","E"].includes(letter)){
+            zeroPart += mapping[letter]; // move zeros to back
+        }
+        else if(mapping[letter]){
+            numberPart += mapping[letter]; // normal numbers
+        }
+        else if(/[A-Z]/.test(letter)){
+            zeroPart += "0"; // unknown letter = 0 at back
+        }
+    }
+
+    resultBox.innerText = numberPart + zeroPart;
+}
+</script>
+
+</body>
+</html>
